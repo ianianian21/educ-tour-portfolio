@@ -1,5 +1,24 @@
-// Edit this file to personalize the portfolio. Keep image paths relative to index.html.
-window.portfolioData = {
+type CertificateData = {
+  title: string;
+  description: string;
+  thumbnail: string;
+  file: string;
+  type: "image" | "pdf";
+  alt: string;
+};
+
+const certificates: CertificateData[] = [
+  {
+    title: "Educational Trip Certificate",
+    description: "Participation certificate",
+    thumbnail: "/images/certificates/certificate-01.jpg",
+    file: "/images/certificates/certificate-01.jpg",
+    type: "image",
+    alt: "Educational trip certificate of completion"
+  }
+];
+
+export const portfolio = {
   trip: {
     name: "Ian Peteros",
     school: "Holy Cross of Davao College",
@@ -8,29 +27,21 @@ window.portfolioData = {
     tagline: "A day away from the classroom. A new perspective on what comes next.",
     location: "Jairosoft Inc. & PLDT Vitro",
     date: "November 25, 2026",
-    purpose: "This one-day educational tour brought classroom ideas into the real world. We visited a range of learning environments, met people working in the field, and came home with a clearer picture of how our studies connect to life beyond campus.",
+    purpose:
+      "This one-day educational tour brought classroom ideas into the real world. We visited a range of learning environments, met people working in the field, and came home with a clearer picture of how our studies connect to life beyond campus.",
     year: "2026",
     aboutLabel: "Beyond the classroom",
     closingLine: "Curiosity takes you places."
   },
   photos: [
-    { src: "images/trip/photo-01.jpg", alt: "Arriving at the first destination", caption: "A new place to learn", tag: "The arrival" },
-    { src: "images/trip/photo-02.jpg", alt: "A behind-the-scenes look at a technology workspace", caption: "Inside the industry", tag: "The visit" },
-    { src: "images/trip/photo-03.jpg", alt: "Students listening during a guided tour", caption: "Listening closely", tag: "The details" },
-    { src: "images/trip/photo-04.jpg", alt: "Arriving at the second destination", caption: "Another place to explore", tag: "The second destination" },
-    { src: "images/trip/photo-05.jpg", alt: "A view from the trip", caption: "A different point of view", tag: "The view" },
-    { src: "images/trip/photo-06.jpg", alt: "A small moment captured during the trip", caption: "One to remember", tag: "The moments" }
+    { src: "/images/trip/photo-01.jpg", alt: "Arriving at the first destination", caption: "A new place to learn", tag: "The arrival" },
+    { src: "/images/trip/photo-02.jpg", alt: "A behind-the-scenes look at a technology workspace", caption: "Inside the industry", tag: "The visit" },
+    { src: "/images/trip/photo-03.jpg", alt: "Students listening during a guided tour", caption: "Listening closely", tag: "The details" },
+    { src: "/images/trip/photo-04.jpg", alt: "Arriving at the second destination", caption: "Another place to explore", tag: "The second destination" },
+    { src: "/images/trip/photo-05.jpg", alt: "A view from the trip", caption: "A different point of view", tag: "The view" },
+    { src: "/images/trip/photo-06.jpg", alt: "A small moment captured during the trip", caption: "One to remember", tag: "The moments" }
   ],
-  certificates: [
-    {
-      title: "Educational Trip Certificate",
-      description: "Participation certificate",
-      thumbnail: "images/certificates/certificate-01.jpg",
-      file: "images/certificates/certificate-01.jpg",
-      type: "image",
-      alt: "Thumbnail of the educational trip certificate"
-    }
-  ],
+  certificates,
   journal: [
     {
       time: "08:00 AM",
@@ -57,6 +68,10 @@ window.portfolioData = {
       text: "On the way back, I thought about how much there is to learn outside a classroom—and how I can bring that curiosity into the next part of my studies."
     }
   ],
+  handwrittenNotes: [
+    { src: "/images/reflection/handwritten-01.jpg", alt: "First page of handwritten trip notes", caption: "Notes from the Jairosoft Inc." },
+    { src: "/images/reflection/handwritten-02.jpg", alt: "Second page of handwritten trip notes", caption: "Notes from PLDT Vitro" }
+  ],
   learnings: [
     {
       number: "01",
@@ -74,4 +89,7 @@ window.portfolioData = {
       text: "Sharing observations with classmates made the experience richer and the lessons easier to remember."
     }
   ]
-};
+} as const;
+
+export type TripPhoto = (typeof portfolio.photos)[number];
+export type Certificate = (typeof portfolio.certificates)[number];
