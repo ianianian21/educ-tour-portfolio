@@ -101,31 +101,43 @@ function IntroSlide() {
         <span className="h-2 w-2 rounded-full bg-accent" />
         {portfolio.trip.program} <span className="text-line">/</span> Field notes
       </div>
-      <div className="pointer-events-none absolute right-[4%] top-[12%] hidden aspect-square w-[clamp(140px,22vw,270px)] place-items-center rounded-full bg-accent-soft sm:grid">
-        <div className="absolute inset-[10%] rounded-full border border-accent/20" />
-        <motion.span
-          aria-hidden="true"
-          animate={reducedMotion ? undefined : { rotate: 360 }}
-          transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-          className="text-[clamp(4rem,10vw,8rem)] font-light leading-none text-accent"
+      <div className="grid flex-1 items-center gap-8 py-8 md:grid-cols-[1.35fr_0.75fr] md:gap-8 lg:gap-12">
+        <div className="relative z-10">
+          <MaskedTitle
+            lines={["Educational", "Trip Portfolio"]}
+            className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.86]"
+          />
+          <motion.p
+            variants={revealItem}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.5 }}
+            className="mt-7 max-w-xl text-base leading-7 text-muted sm:mt-10 sm:text-lg"
+          >
+            {portfolio.trip.tagline}
+          </motion.p>
+        </div>
+        <motion.figure
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reducedMotion ? 0 : 0.8, delay: reducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto w-full max-w-[20rem] md:mx-0 md:justify-self-end"
         >
-          ✳
-        </motion.span>
-      </div>
-      <div className="relative z-10">
-        <MaskedTitle
-          lines={["Educational", "Trip Portfolio"]}
-          className="max-w-5xl text-[clamp(3.2rem,11vw,9rem)] leading-[0.82]"
-        />
-        <motion.p
-          variants={revealItem}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.5 }}
-          className="mt-7 max-w-xl text-base leading-7 text-muted sm:mt-10 sm:text-lg"
-        >
-          {portfolio.trip.tagline}
-        </motion.p>
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[1.8rem] border border-line bg-white p-2 shadow-[0_24px_70px_rgba(17,24,39,0.12)] md:aspect-[4/5]">
+            <Image
+              src="/images/trip/jairosoft-cover.jpg"
+              alt="Jairosoft Inc. building framed by green trees on a sunny day"
+              fill
+              priority
+              sizes="(max-width: 1023px) 90vw, 38vw"
+              className="rounded-[1.35rem] object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 flex items-center justify-between gap-3 px-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[10px]">
+            <span>Jairosoft Inc.</span>
+            <span>First stop / 01</span>
+          </figcaption>
+        </motion.figure>
       </div>
       <div className="flex flex-col gap-2 border-t border-line pt-5 sm:flex-row sm:items-end sm:justify-between">
         <p className="text-2xl font-medium tracking-tight sm:text-3xl">{portfolio.trip.name}</p>
@@ -291,10 +303,34 @@ function JournalSlide({ openLightbox }: SlideContentProps) {
   );
 }
 
-function ReflectionSlide() {
+function ReflectionSlide({ openLightbox }: Pick<SlideContentProps, "openLightbox">) {
+  const photoIndex = portfolio.photos.length - 1;
+  const closingPhoto = portfolio.photos[photoIndex];
+
   return (
     <section aria-label="Reflection and key learnings">
-      <SlideHeading number="05" kicker="What came home with me" lines={["The takeaways", "that stick."]} />
+      <div className="mb-7 grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_15rem]">
+        <div>
+          <SlideKicker number="05">What came home with me</SlideKicker>
+          <MaskedTitle lines={["The takeaways", "that stick."]} className="text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.94]" />
+        </div>
+        <figure className="mx-auto w-full max-w-[15rem] lg:mx-0 lg:-translate-x-40">
+          <TiltCard
+            onClick={() => openLightbox({ kind: "photo", index: photoIndex })}
+            aria-label={`View trip photo: ${closingPhoto.caption}`}
+            className="relative aspect-[4/3] overflow-hidden p-2"
+          >
+            <Image
+              src={closingPhoto.src}
+              alt="A student taking a selfie beside the PLDT Vitro sign"
+              fill
+              sizes="(max-width: 768px) 90vw, 240px"
+              className="rounded-[1.1rem] object-cover"
+            />
+          </TiltCard>
+          <figcaption className="mt-2 px-1 font-mono text-[9px] uppercase tracking-wider text-muted">{closingPhoto.caption}</figcaption>
+        </figure>
+      </div>
       <div className="grid gap-3 md:grid-cols-3">
         {portfolio.learnings.map((learning, index) => (
           <motion.article
@@ -303,7 +339,7 @@ function ReflectionSlide() {
             animate="visible"
             transition={{ delay: index * 0.08 }}
             key={learning.number}
-            className="flex min-h-[190px] flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-[0_8px_30px_rgba(17,24,39,0.04)] sm:min-h-[220px] sm:p-7"
+            className="flex min-h-[190px] flex-col rounded-2xl border border-line bg-white p-5 shadow-[0_8px_30px_rgba(17,24,39,0.04)] sm:min-h-[220px] sm:p-7"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] text-accent">{learning.number}</span>
@@ -337,7 +373,7 @@ export function SlideContent({ slideId, openLightbox }: SlideContentProps) {
     case "journal":
       return <JournalSlide openLightbox={openLightbox} slideId={slideId} />;
     default:
-      return <ReflectionSlide />;
+      return <ReflectionSlide openLightbox={openLightbox} />;
   }
 }
 
@@ -439,8 +475,13 @@ export function MediaLightbox({
   );
 }
 
+type SlideMotionContext = {
+  direction: number;
+  zoomIntroExit: boolean;
+};
+
 export const slideMotion = {
-  initial: (direction: number) => ({
+  initial: ({ direction }: SlideMotionContext) => ({
     opacity: 0,
     x: direction > 0 ? 56 : -56,
     rotateY: direction > 0 ? 5 : -5,
@@ -455,12 +496,22 @@ export const slideMotion = {
     scale: 1,
     transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
   },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? -38 : 38,
-    rotateY: direction > 0 ? -3 : 3,
-    rotateX: direction > 0 ? 1 : -1,
-    scale: 0.985,
-    transition: { duration: 0.42, ease: [0.4, 0, 1, 1] }
-  })
+  exit: ({ direction, zoomIntroExit }: SlideMotionContext) => zoomIntroExit
+    ? {
+        opacity: 0,
+        x: -28,
+        z: 90,
+        rotateY: -9,
+        rotateX: 2,
+        scale: 1.12,
+        transition: { duration: 0.58, ease: [0.4, 0, 1, 1] }
+      }
+    : {
+        opacity: 0,
+        x: direction > 0 ? -38 : 38,
+        rotateY: direction > 0 ? -3 : 3,
+        rotateX: direction > 0 ? 1 : -1,
+        scale: 0.985,
+        transition: { duration: 0.42, ease: [0.4, 0, 1, 1] }
+      }
 } satisfies Variants;

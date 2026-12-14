@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { MediaLightbox, SlideContent, slideMotion, type LightboxSelection } from "@/components/slides";
 import { portfolio } from "@/data/portfolio";
@@ -17,8 +17,10 @@ const slides = [
 type SoundEffect = "page" | "click";
 
 export function PortfolioDeck() {
+  const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [zoomIntroExit, setZoomIntroExit] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxSelection | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -86,11 +88,13 @@ export function PortfolioDeck() {
   const goTo = useCallback((nextIndex: number) => {
     const boundedIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
     if (boundedIndex === activeIndexRef.current) return;
+    const previousIndex = activeIndexRef.current;
     playSound("page");
-    setDirection(boundedIndex > activeIndexRef.current ? 1 : -1);
+    setDirection(boundedIndex > previousIndex ? 1 : -1);
+    setZoomIntroExit(previousIndex === 0 && boundedIndex > previousIndex && !reducedMotion);
     activeIndexRef.current = boundedIndex;
     setActiveIndex(boundedIndex);
-  }, [playSound]);
+  }, [playSound, reducedMotion]);
 
   const step = useCallback((offset: number) => {
     goTo(activeIndexRef.current + offset);
@@ -258,10 +262,10 @@ export function PortfolioDeck() {
       </header>
 
       <div className="absolute inset-0 z-10 overflow-hidden" style={{ perspective: 1200, transformStyle: "preserve-3d" }}>
-        <AnimatePresence mode="wait" custom={direction} initial={false}>
+        <AnimatePresence mode="wait" custom={{ direction, zoomIntroExit }} initial={false}>
           <motion.main
             key={currentSlide.id}
-            custom={direction}
+            custom={{ direction, zoomIntroExit }}
             variants={slideMotion}
             initial="initial"
             animate="animate"

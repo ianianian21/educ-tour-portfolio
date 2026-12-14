@@ -39,7 +39,7 @@ export const portfolio = {
     { src: "/images/trip/photo-03.jpg", alt: "Students listening during a guided tour", caption: "Listening closely", tag: "The details" },
     { src: "/images/trip/photo-04.jpg", alt: "Arriving at the second destination", caption: "Another place to explore", tag: "The second destination" },
     { src: "/images/trip/photo-05.jpg", alt: "A view from the trip", caption: "A different point of view", tag: "The view" },
-    { src: "/images/trip/photo-06.jpg", alt: "A small moment captured during the trip", caption: "One to remember", tag: "The moments" }
+    { src: "/images/trip/photo-06.jpg", alt: "A student taking a selfie beside the PLDT Vitro sign", caption: "One to remember", tag: "The moments" }
   ],
   certificates,
   journal: [
